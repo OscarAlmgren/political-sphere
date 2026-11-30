@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
-import { AXES, YOU, SLICE_RADIUS, MAX_COUNTRIES } from './data.js';
+import { AXES, YOU, SLICE_RADIUS, MAX_COUNTRIES, GOV_COLORS } from './data.js';
 import { COUNTRIES, COUNTRY_GROUPS, COUNTRY_BY_CODE, DEFAULT_COUNTRY } from './countries.js';
 import { getClosestMatches, wToColor, wToScale, seatScale, euclideanDistance4D, minimumSpanningTree } from './math.js';
 import { GOVERNMENT_BY_CODE } from './governments.js';
@@ -490,11 +490,10 @@ function applyCountrySelection() {
 const govGroup = new THREE.Group();
 scene.add(govGroup);
 const govRings = []; // { obj, mesh }: billboard rings kept facing the camera and sized to the bubble each frame
-const GOV_COLOR = 0x3ddc97;     // governing parties (green)
-const SUPPORT_COLOR = 0xffb347; // outside supporters (amber, and dashed so colour is not the only cue)
 const edgeGeo = new THREE.CylinderGeometry(1, 1, 1, 8, 1, true); // unit cylinder, scaled per edge
-const govEdgeMat = new THREE.MeshBasicMaterial({ color: GOV_COLOR, transparent: true, opacity: 0.9 });
-const supportEdgeMat = new THREE.MeshBasicMaterial({ color: SUPPORT_COLOR, transparent: true, opacity: 0.95 });
+// One material per country slot (colours in GOV_COLORS). Supporters are also dashed, so colour is not the only cue.
+const govEdgeMats = GOV_COLORS.map(({ gov }) => new THREE.MeshBasicMaterial({ color: gov, transparent: true, opacity: 0.9 }));
+const supportEdgeMats = GOV_COLORS.map(({ support }) => new THREE.MeshBasicMaterial({ color: support, transparent: true, opacity: 0.95 }));
 const _yAxis = new THREE.Vector3(0, 1, 0);
 const _seg = new THREE.Vector3();
 
@@ -547,7 +546,7 @@ function rebuildGovernment() {
   }
   if (!state.showGov) return;
 
-  for (const code of state.slots) {
+  for (const [slot, code] of state.slots.entries()) {
     const g = code && GOVERNMENT_BY_CODE.get(code);
     const objs = code && entitiesByCountry.get(code);
     if (!g || !objs) continue;
@@ -556,18 +555,21 @@ function rebuildGovernment() {
     // Governing parties: a minimum spanning tree by 4D distance (N-1 lines, no every-pair tangle), rings on each.
     const members = g.parties.map((a) => byAbbr.get(a)).filter(Boolean);
     for (const [i, j] of minimumSpanningTree(members.length, (p, q) => euclideanDistance4D(members[p].e.vec, members[q].e.vec))) {
-      addSegment(members[i].group.position, members[j].group.position, 0.007, govEdgeMat);
+      addSegment(members[i].group.position, members[j].group.position, 0.007, govEdgeMats[slot]);
     }
-    for (const o of members) addGovRing(o, GOV_COLOR, g.pm === o.e.abbr ? 0.7 : 0.84); // thicker ring = prime minister's party
+    for (const o of members) addGovRing(o, GOV_COLORS[slot].gov, g.pm === o.e.abbr ? 0.7 : 0.84); // thicker ring = prime minister's party
 
-    // Outside supporters: thin amber ring, dashed line to the prime minister's party.
+    // Outside supporters: thin ring, dashed line to the prime minister's party.
     const pm = byAbbr.get(g.pm);
-    if (pm) pm.labelEl.classList.add('is-pm'); // ★ on the prime minister's party label, matching the legend
+    if (pm) {
+      pm.labelEl.classList.add('is-pm'); // ★ on the prime minister's party label, matching the legend
+      pm.labelEl.style.setProperty('--gov', GOV_COLORS[slot].gov);
+    }
     for (const a of g.support) {
       const o = byAbbr.get(a);
       if (!o) continue;
-      addGovRing(o, SUPPORT_COLOR, 0.92);
-      if (pm) addDashedSegment(o.group.position, pm.group.position, 0.0045, supportEdgeMat);
+      addGovRing(o, GOV_COLORS[slot].support, 0.92);
+      if (pm) addDashedSegment(o.group.position, pm.group.position, 0.0045, supportEdgeMats[slot]);
     }
   }
 }
@@ -583,9 +585,12 @@ function renderGovSummary() {
   box.replaceChildren(...codes.map((code) => {
     const c = COUNTRY_BY_CODE.get(code);
     const g = GOVERNMENT_BY_CODE.get(code);
+    const slot = state.slots.indexOf(code);
     const block = el('div', 'ex-country');
+    block.style.setProperty('--gov', GOV_COLORS[slot].gov); // this country's swatches and chip outlines
+    block.style.setProperty('--sup', GOV_COLORS[slot].support);
     const head = el('div', 'ex-head');
-    head.append(flagImg(code), el('span', null, `${SLOT_GLYPH[state.slots.indexOf(code)]} ${countryName(c)}`));
+    head.append(flagImg(code), el('span', null, `${SLOT_GLYPH[slot]} ${countryName(c)}`));
     if (g.status === 'caretaker') head.appendChild(el('span', 'badge', t('gov.status.caretaker')));
     block.appendChild(head);
 
@@ -598,7 +603,7 @@ function renderGovSummary() {
     };
     const line = (labelKey, abbrs, cls) => {
       const row = el('div', 'gov-line');
-      row.appendChild(el('span', 'lab', t(labelKey)));
+      row.append(el('i', `sw sw-${cls}`), el('span', 'lab', t(labelKey))); // the swatch is the legend: solid or dashed
       abbrs.forEach((a) => row.appendChild(chip(a, cls)));
       return row;
     };
