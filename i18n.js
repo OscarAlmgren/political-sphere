@@ -116,6 +116,15 @@ export const STRINGS = {
     'tooltip.match': '{pct}% matchning med dig · avstånd {d}',
     'notice.contextLost': 'Grafikkontexten förlorades. Försöker återställa…',
 
+    'updates.title': 'Politiska uppdateringar',
+    'updates.new': 'Ny',
+    'updates.sources': 'Källor:',
+    'updates.status.pending': 'Väntar – inte inlagd i diagrammet',
+    'updates.status.applied': 'Inlagd i diagrammet',
+    'updates.kind.election': 'Val',
+    'updates.kind.government': 'Regering',
+    'updates.kind.party': 'Parti',
+
     'compare.title': 'Jämförelse mellan länder',
     'compare.body': 'Varje lands partier har främst placerats utifrån det egna landets politik, så de två länderna går inte att lägga exakt över varandra. Se avstånden mellan dem som en grov fingervisning, inte som exakta mått.',
     'compare.more': 'Så togs siffrorna fram',
@@ -301,6 +310,15 @@ export const STRINGS = {
     'tooltip.match': '{pct}% match with you · distance {d}',
     'notice.contextLost': 'Graphics context lost. Trying to recover…',
 
+    'updates.title': 'Political Updates',
+    'updates.new': 'New',
+    'updates.sources': 'Sources:',
+    'updates.status.pending': 'Pending – not yet on the chart',
+    'updates.status.applied': 'On the chart',
+    'updates.kind.election': 'Election',
+    'updates.kind.government': 'Government',
+    'updates.kind.party': 'Party',
+
     'compare.title': 'Comparing countries',
     'compare.body': 'Each country’s parties were placed mainly against that country’s own politics, so the two countries can’t be laid perfectly on top of each other. Read the distances between them as a rough guide, not an exact measurement.',
     'compare.more': 'How the numbers were made',
@@ -474,6 +492,11 @@ export function electionLabel(e) {
 export function monthLabel(ym) {
   const [year, month] = ym.split('-');
   return `${MONTHS[current][Number(month) - 1]} ${year}`;
+}
+
+/** "30 nov 2026" / "30 Nov 2026" from 'YYYY-MM-DD'. */
+export function dayLabel(ymd) {
+  return `${Number(ymd.slice(8))} ${monthLabel(ymd.slice(0, 7))}`;
 }
 
 /* ------------------------------------------------------------ DOM helpers */

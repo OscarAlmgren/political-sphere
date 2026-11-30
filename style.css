@@ -99,6 +99,42 @@ body {
   padding: 8px 14px; border-radius: 10px;
 }
 
+/* ---- Political Updates log: collapsible, top left of the free area; full width at the top on phones ---- */
+#updates {
+  position: absolute; z-index: 13; top: 16px; left: 16px; /* above the comparison disclaimer, below the explainer */
+  max-width: calc(100% - var(--hud-w) - 48px); margin: 0; /* overrides the HUD's details spacing */
+  border-radius: 14px; border: 1px solid var(--line); background: var(--glass-solid);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+#updates[open] { width: min(400px, calc(100% - var(--hud-w) - 48px)); border-color: var(--accent); }
+#updates summary {
+  display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; /* 44px: comfortable thumb target */
+  border-radius: 14px; list-style: none; color: var(--ink); font-size: 13px;
+}
+#updates summary::-webkit-details-marker { display: none; }
+#updates summary:focus-visible, #updates a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#updates summary::after {
+  content: ""; width: 8px; height: 8px; flex: none; margin-left: auto;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg); transition: transform 0.2s;
+}
+#updates[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.up-count, .up-new, .up-tag { font-size: 10px; font-weight: 600; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); }
+.up-new { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+#updates-list {
+  max-height: min(70vh, calc(100vh - 100px)); max-height: min(70dvh, calc(100dvh - 100px));
+  overflow-y: auto; overscroll-behavior: contain; padding: 0 12px 12px; user-select: text; -webkit-user-select: text;
+}
+#updates h3 { font-size: 14px; margin: 6px 0; line-height: 1.35; }
+.up-date { margin-left: auto; font-size: 11px; font-weight: 500; color: var(--ink-dim); }
+.up-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.up-tag.pending { background: #5b2a12; border-color: #ff9a5c; color: #ffe3d1; }
+.up-tag.applied { background: rgba(139, 157, 255, 0.25); border-color: var(--accent); }
+.up-seats { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 12px; }
+.up-seats li { padding: 1px 8px; border-radius: 6px; background: rgba(255, 255, 255, 0.08); }
+#updates .up-sources { font-size: 12px; color: var(--ink-dim); }
+.up-sources a { color: var(--accent); display: inline-block; padding: 4px 0; }
+
 /* ---- Country-comparison disclaimer: bottom centre of the free area left of the HUD ---- */
 #compare-toast {
   position: absolute; z-index: 12; bottom: 16px;
@@ -471,11 +507,14 @@ summary { cursor: pointer; font-weight: 600; color: var(--ink-dim); }
   }
   .hud-handle::after { content: ""; position: absolute; inset: -14px -30px; } /* larger tap area than the visible bar */
   #explainer { width: calc(100% - 24px); max-height: calc(100% - 24px); }
-  /* The bottom is the HUD sheet here, so the disclaimer goes to the top of the 3D area instead. */
-  #compare-toast { bottom: auto; top: 12px; left: 50%; width: calc(100% - 24px); }
+  /* The bottom is the HUD sheet here, so the updates log takes the top of the 3D area, with the disclaimer under it. */
+  #updates, #updates[open] { top: calc(12px + env(safe-area-inset-top, 0px)); left: 12px; right: 12px; width: auto; max-width: none; }
+  #updates-list { max-height: calc(45vh - 44px); max-height: calc(45dvh - 44px); } /* stays clear of the open HUD sheet */
+  #compare-toast { bottom: auto; top: calc(66px + env(safe-area-inset-top, 0px)); left: 50%; width: calc(100% - 24px); }
+  #notice { top: calc(66px + env(safe-area-inset-top, 0px)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .switch-track, .switch-track::after, .entity-label, #hud-toggle::before { transition: none; }
+  .switch-track, .switch-track::after, .entity-label, #hud-toggle::before, #updates summary::after { transition: none; }
   #compare-toast, #welcome, #intro { animation: none; }
 }

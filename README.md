@@ -29,6 +29,8 @@ Any static server works, but ES modules do not load from `file://`. The included
 
 **Governments:** the "Show governing parties" toggle draws each selected country's government. Governing parties are linked by solid green lines (a minimum spanning tree by 4D closeness, so N−1 lines instead of every pair) and ringed in green; the prime minister's party has a thicker ring and a ★ in the list. Parties that back the government from outside without cabinet posts (confidence-and-supply, budget or legislative agreements) get an amber ring and dashed lines to the prime minister's party. The panel lists the members, outside supporters, parties not on the chart, caretaker status and when the country was last checked. Data lives in `governments.js`; formation can lag, so check the "as of" date. Lines show closeness, not who negotiated with whom.
 
+**Political Updates:** a collapsible log at the top left of the 3D view (full width at the top on phones) listing elections, government changes and other party news, with sources. Each entry says whether the chart already shows the change or it is still pending. A "new" marker stays until the newest entry has been seen. Data lives in `updates.js`.
+
 **Data transparency:** the "Where do these numbers come from?" button (under the countries) opens a box explaining the method: party X/Y/Z/W values are hand-assigned estimates made with AI assistance (not imported from a survey; only the X and Y scale definitions follow CHES), seat counts come from the latest national election, and how seat-weighted lean and match % are calculated. The text lives in `explain.js` (`DATA_NOTES`).
 
 **Languages:** the UI is in Swedish by default, with English available from the dropdown in the panel header (it shows the country code and flag: SE and GB). `?lang=en` opens the page in English. Strings live in `i18n.js` (`STRINGS`), the longer axis and data explanations in `explain.js`. Static markup uses `data-i18n` attributes; tests check that Swedish and English have identical keys and placeholders. To add a language, add an entry to `LANGS` and `STRINGS` (plus `COUNTRY_NAMES_SV`-style country names and the pole/data-note text). Party names, abbreviations and election chamber names such as Bundestag or Sejm are left in their original form.
@@ -67,6 +69,7 @@ All `@id`s are minted under `https://oscaralmgren.github.io/political-sphere/` (
 - `data.js`: axis metadata, the "You" marker, slice radius, country limit
 - `countries.js`: all countries, their party vectors and latest-election seats
 - `governments.js`: current governments (members, prime minister's party, outside supporters, caretaker status, last-checked month)
+- `updates.js`: the Political Updates log (data only)
 - `explain.js`: axis-pole explanations, data notes (sv/en) and the per-country lean calculation
 - `i18n.js`: translations (sv/en), language list, country names and election-label formatting
 - `table.js`: DOM helpers and the parties table (also used by the fallback)
@@ -115,6 +118,7 @@ country('SE', 'Sweden', 'nordic', { chamber: 'Riksdag', date: '2026-09', total: 
 - **New party:** besides the row in `countries.js`, add `'CC:ABBR': { wd: 'Q…', pf: 123 }` to `PARTY_IDS` in `ids.js` (Wikidata QID and Party Facts id, or `null` where none exists) and cite the Wikidata item in the pull request.
 - **Governments:** edit the country's entry in `governments.js` (`parties`, `pm`, `support`, `unlisted`, `status`, `verified`) with a source in the pull request. `support` is only for parties that back the government from outside under an agreement, not one-off votes. A new country needs an entry here too (the tests check that every country has one and that all abbreviations exist).
 - **Coalitions and mergers:** if a list ran as one entity in the election, model it as one party.
+- **Political updates:** add new entries at the top of `UPDATES` in `updates.js`, in both languages and with at least one source. Set `status: 'pending'` until the chart data shows the change, then `'applied'`.
 
 ### Translations
 

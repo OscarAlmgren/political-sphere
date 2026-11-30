@@ -3,7 +3,8 @@ import {
   wToColor, wToScale, seatScale, clampVec4, isValidVec4, W_STOPS_HEX,
 } from '../math.js';
 import { POLES, DATA_NOTES, getPole, getDataNotes, poleKey, isCustomAxis, strengthWord, countryLean, AXIS_KEYS } from '../explain.js';
-import { STRINGS, LANGS, DEFAULT_LANG, t, useLang, countryName, electionLabel } from '../i18n.js';
+import { STRINGS, LANGS, DEFAULT_LANG, t, useLang, countryName, electionLabel, dayLabel } from '../i18n.js';
+import { UPDATES, UPDATE_KINDS, UPDATE_STATUSES } from '../updates.js';
 import { COUNTRIES, COUNTRY_BY_CODE, COUNTRY_GROUPS } from '../countries.js';
 import { GOVERNMENTS, GOVERNMENT_BY_CODE } from '../governments.js';
 import { minimumSpanningTree } from '../math.js';
@@ -241,6 +242,34 @@ test('governments: known cases (Sweden caretaker with SD support, Slovenia with 
   assert(GOVERNMENT_BY_CODE.get('SI').support.join() === 'RES');
   assert(GOVERNMENT_BY_CODE.get('MT').parties.join() === 'PL');
   assert(GOVERNMENT_BY_CODE.get('CY').pm === null);
+});
+
+test('updates: well-formed, unique, newest first, bilingual and sourced', () => {
+  assert(UPDATES.length > 0, 'no updates');
+  assert(new Set(UPDATES.map((u) => u.id)).size === UPDATES.length, 'duplicate update id');
+  UPDATES.forEach((u, i) => {
+    assert(/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(u.date), `${u.id}: bad date`);
+    assert(i === 0 || UPDATES[i - 1].date >= u.date, `${u.id}: not sorted newest first`);
+    assert(COUNTRY_BY_CODE.has(u.country), `${u.id}: unknown country ${u.country}`);
+    assert(UPDATE_KINDS.includes(u.kind) && `updates.kind.${u.kind}` in STRINGS.en, `${u.id}: unknown kind`);
+    assert(UPDATE_STATUSES.includes(u.status) && `updates.status.${u.status}` in STRINGS.en, `${u.id}: unknown status`);
+    for (const lang of ['sv', 'en']) {
+      assert(u.title[lang]?.trim(), `${u.id}: no ${lang} title`);
+      assert(u.body[lang]?.length && u.body[lang].every((p) => p.trim()), `${u.id}: no ${lang} body`);
+    }
+    assert(u.body.sv.length === u.body.en.length, `${u.id}: sv and en bodies differ in length`);
+    for (const [party, n] of u.seats ?? []) assert(party && Number.isInteger(n) && n > 0, `${u.id}: bad seat row ${party}`);
+    const listed = (u.seats ?? []).reduce((sum, [, n]) => sum + n, 0);
+    assert(listed <= COUNTRY_BY_CODE.get(u.country).election.total, `${u.id}: more seats than the chamber`);
+    assert(u.sources.length > 0 && u.sources.every((s) => s.label && s.url.startsWith('https://')), `${u.id}: bad sources`);
+  });
+});
+test('updates: day labels follow the language', () => {
+  useLang('sv');
+  assert(dayLabel('2026-11-05') === '5 nov 2026', dayLabel('2026-11-05'));
+  useLang('en');
+  assert(dayLabel('2026-11-05') === '5 Nov 2026', dayLabel('2026-11-05'));
+  useLang(DEFAULT_LANG);
 });
 
 /* ---------------------------------------------------------------- linked data (ids.js, lod.js, vocab/axes.jsonld) */
