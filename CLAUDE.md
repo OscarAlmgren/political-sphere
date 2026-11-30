@@ -41,7 +41,7 @@ Things that span files:
 - **i18n is two-layer:** static markup in `index.html` uses `data-i18n*` attributes (applied by `retranslate`); dynamic text goes through `t()`/`tr()`/`trAttr()`/`trCountry()` and must be re-run on `onLangChange`. Party names/abbreviations and chamber names like Bundestag are intentionally left untranslated.
 - **Match %** is `(1 − d/4) × 100` (4 = max 4D distance); cosine similarity is `null` (shown "—") for a zero vector.
 - Party positions are illustrative, hand-assigned estimates, not survey data; seats are for the latest national election of the main chamber (`approx: 'group' | 'composition' | 'notfinal'` flags inexact countries).
-- Governments are drawn as a minimum spanning tree (N−1 solid lines) over 4D distance between governing parties; outside supporters get dashed lines to the PM's party.
+- Governments are drawn as a minimum spanning tree (N−1 solid lines) over 4D distance between governing parties; outside supporters get dashed lines to the PM's party. Line, ring, ★ and panel colours are per slot (`GOV_COLORS` in `data.js`); don't hard-code them.
 
 ## Gotchas when changing things
 
