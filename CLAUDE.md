@@ -27,6 +27,7 @@ Module graph (all in the repo root, flat):
 - `data.js` — axis metadata, the `YOU` marker, `SLICE_RADIUS`, `MAX_COUNTRIES` (2).
 - `countries.js` — all party vectors and latest-election seat counts, built via a `country(code, name, group, election, rows)` helper; party rows are `[abbr, name, colour, [x,y,z,w], seats]`. Exports `COUNTRIES`, `COUNTRY_BY_CODE`, `COUNTRY_GROUPS`.
 - `governments.js` — per-country current government (`parties`, `pm`, `support`, `unlisted`, `status`, `verified`), keyed by the same ISO codes; abbreviations must exist in `countries.js`.
+- `updates.js` — data only: `UPDATES`, the bilingual "Political Updates" log (newest first), rendered by `renderUpdates` in `app.js` into `<details id="updates">`. `status: 'pending'` until `countries.js`/`governments.js` show the change, then `'applied'`.
 - `i18n.js` — `STRINGS` (sv/en), `t()`, `LANGS`, country/chamber name translation, `electionLabel`. Imports `countries.js`.
 - `explain.js` — longer bilingual text (axis-pole explainers, "where do these numbers come from" `DATA_NOTES`) and `countryLean` (seat-weighted lean per axis).
 - `table.js` — DOM helpers (`el`, `flagImg`) and the party table, also used by the no-WebGL fallback.
