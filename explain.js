@@ -136,11 +136,11 @@ export const DATA_NOTES = {
         id: 'seats',
         heading: 'Seats (election results)',
         paragraphs: [
-          'Seat counts are the mandates won in each country’s latest national election for the main (lower) chamber, gathered in November 2026. Where available they come from the national election authority or parliament; otherwise from Wikipedia, the Robert Schuman Foundation’s European Elections Monitor and news agencies (AP, Reuters, Al Jazeera).',
+          'Seat counts are the mandates won in each country’s latest national election for the main (lower) chamber, gathered in November and December 2026. Where available they come from the national election authority or parliament; otherwise from Wikipedia, the Robert Schuman Foundation’s European Elections Monitor and news agencies (AP, Reuters, Al Jazeera).',
         ],
         bullets: [
           'Totals were checked against the size of the chamber. Where sources differed by a seat or two, the figure most sources gave was used.',
-          'France (by parliamentary group), Argentina (chamber composition) and the United States (House called, not yet final) are approximate and flagged below when selected.',
+          'France (by parliamentary group), Argentina (chamber composition), Spain (provisional count) and the United States (House called, not yet final) are approximate and flagged below when selected.',
           'Small parties are not all listed, so the listed seats can add up to less than the chamber size. A party with 0 seats is on the chart but holds none (or ran inside another party’s list).',
         ],
       },
@@ -158,7 +158,7 @@ export const DATA_NOTES = {
         id: 'governments',
         heading: 'Governments',
         paragraphs: [
-          'Governing parties and outside supporters were gathered in November 2026 from news agencies, Wikipedia and government or parliament sites. Each country shows when it was last checked; some are older than others, and a few (for example France) were not re-checked recently.',
+          'Governing parties and outside supporters were gathered in November and December 2026 from news agencies, Wikipedia and government or parliament sites. Each country shows when it was last checked; some are older than others, and a few (for example France) were not re-checked recently.',
         ],
         bullets: [
           '“Supports from outside” means a party backs the government without holding cabinet posts, for example through a confidence-and-supply, budget or legislative agreement. One-off or informal votes are not counted.',
@@ -199,11 +199,11 @@ export const DATA_NOTES = {
         id: 'seats',
         heading: 'Mandat (valresultat)',
         paragraphs: [
-          'Mandatsiffrorna är de mandat som vanns i varje lands senaste nationella val till den främsta (nedre) kammaren, insamlade i november 2026. Där det varit möjligt kommer de från landets valmyndighet eller parlament; annars från Wikipedia, Robert Schuman Foundations European Elections Monitor och nyhetsbyråer (AP, Reuters, Al Jazeera).',
+          'Mandatsiffrorna är de mandat som vanns i varje lands senaste nationella val till den främsta (nedre) kammaren, insamlade i november och december 2026. Där det varit möjligt kommer de från landets valmyndighet eller parlament; annars från Wikipedia, Robert Schuman Foundations European Elections Monitor och nyhetsbyråer (AP, Reuters, Al Jazeera).',
         ],
         bullets: [
           'Summorna har kontrollerats mot kammarens storlek. Där källorna skilde sig med något mandat har den siffra som flest källor angav använts.',
-          'Frankrike (per partigrupp i parlamentet), Argentina (kammarens sammansättning) och USA (representanthuset utropat men inte slutgiltigt) är ungefärliga och markeras nedan när de är valda.',
+          'Frankrike (per partigrupp i parlamentet), Argentina (kammarens sammansättning), Spanien (preliminär räkning) och USA (representanthuset utropat men inte slutgiltigt) är ungefärliga och markeras nedan när de är valda.',
           'Små partier är inte alla med, så de angivna mandaten kan summera till mindre än kammarens storlek. Ett parti med 0 mandat finns med i diagrammet men har inga mandat (eller ställde upp på ett annat partis lista).',
         ],
       },
@@ -221,7 +221,7 @@ export const DATA_NOTES = {
         id: 'governments',
         heading: 'Regeringar',
         paragraphs: [
-          'Regeringspartier och stödpartier utifrån har samlats in i november 2026 från nyhetsbyråer, Wikipedia och regerings- eller parlamentssajter. För varje land visas när uppgiften senast kontrollerades; vissa är äldre än andra, och några (till exempel Frankrike) har inte kontrollerats på sistone.',
+          'Regeringspartier och stödpartier utifrån har samlats in i november och december 2026 från nyhetsbyråer, Wikipedia och regerings- eller parlamentssajter. För varje land visas när uppgiften senast kontrollerades; vissa är äldre än andra, och några (till exempel Frankrike) har inte kontrollerats på sistone.',
         ],
         bullets: [
           '”Stöd utifrån” betyder att ett parti stödjer regeringen utan att ha ministerposter, till exempel genom ett förtroende-, budget- eller sakpolitiskt avtal. Enstaka eller informella omröstningar räknas inte.',
