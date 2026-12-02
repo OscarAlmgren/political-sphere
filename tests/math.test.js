@@ -7,6 +7,7 @@ import { STRINGS, LANGS, DEFAULT_LANG, t, useLang, countryName, electionLabel, d
 import { UPDATES, UPDATE_KINDS, UPDATE_STATUSES } from '../updates.js';
 import { COUNTRIES, COUNTRY_BY_CODE, COUNTRY_GROUPS } from '../countries.js';
 import { GOVERNMENTS, GOVERNMENT_BY_CODE } from '../governments.js';
+import { GOV_COLORS, MAX_COUNTRIES } from '../data.js';
 import { minimumSpanningTree } from '../math.js';
 import { COUNTRY_IDS, PARTY_IDS } from '../ids.js';
 import { buildGraph, BASE, VOCAB, axisId, seatsId, datasetId, methodId, partyId, observationId } from '../lod.js';
@@ -235,6 +236,12 @@ test('governments: every country has one, with parties that exist on the chart',
     assert(g.status === null || g.status === 'caretaker', `${c.code}: unknown status`);
     if (g.note) assert(g.note.en && g.note.sv, `${c.code}: note needs both languages`);
   }
+});
+test('governments: every country slot has its own government and support colours', () => {
+  assert(GOV_COLORS.length === MAX_COUNTRIES, 'one colour pair per slot');
+  const all = GOV_COLORS.flatMap((c) => [c.gov, c.support]);
+  assert(all.every((c) => /^#[0-9a-f]{6}$/.test(c)), 'colours must be #rrggbb');
+  assert(new Set(all).size === all.length, 'a colour is used twice');
 });
 test('governments: known cases (Sweden caretaker with SD support, Slovenia with Resni.ca, single-party Malta)', () => {
   const se = GOVERNMENT_BY_CODE.get('SE');

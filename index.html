@@ -5,23 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <title>Politiska sfären 4D</title>
-<link rel="stylesheet" href="style.css?v=20261130a">
+<link rel="stylesheet" href="style.css?v=20261202a">
 <script type="importmap">
 {
   "imports": {
     "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
-    "./app.js": "./app.js?v=20261130a",
-    "./i18n.js": "./i18n.js?v=20261130a",
-    "./countries.js": "./countries.js?v=20261130a",
-    "./governments.js": "./governments.js?v=20261130a",
-    "./explain.js": "./explain.js?v=20261130a",
-    "./data.js": "./data.js?v=20261130a",
-    "./math.js": "./math.js?v=20261130a",
-    "./table.js": "./table.js?v=20261130a",
-    "./ids.js": "./ids.js?v=20261130a",
-    "./lod.js": "./lod.js?v=20261130a",
-    "./updates.js": "./updates.js?v=20261130a"
+    "./app.js": "./app.js?v=20261202a",
+    "./i18n.js": "./i18n.js?v=20261202a",
+    "./countries.js": "./countries.js?v=20261202a",
+    "./governments.js": "./governments.js?v=20261202a",
+    "./explain.js": "./explain.js?v=20261202a",
+    "./data.js": "./data.js?v=20261202a",
+    "./math.js": "./math.js?v=20261202a",
+    "./table.js": "./table.js?v=20261202a",
+    "./ids.js": "./ids.js?v=20261202a",
+    "./lod.js": "./lod.js?v=20261202a",
+    "./updates.js": "./updates.js?v=20261202a"
   }
 }
 </script>
@@ -64,8 +64,8 @@
 }
 </script>
 <!-- Cache busting: every local module is mapped to a versioned URL above, so browsers (and GitHub Pages' 10-minute
-     cache) can never mix old and new modules after a release. When you release, bump 20261130a in the import map
-     and in the stylesheet link: sed -i '' 's/20261130a/NEW/g' index.html -->
+     cache) can never mix old and new modules after a release. When you release, bump 20261202a in the import map
+     and in the stylesheet link: sed -i '' 's/20261202a/NEW/g' index.html -->
 
 </head>
 <body>
@@ -155,12 +155,10 @@
         <p id="seat-note" class="hint-small"></p>
         <div id="gov-details" hidden>
           <ul class="gov-legend">
-            <li><i class="sw sw-gov"></i><span data-i18n="gov.legend.gov">I regeringen</span></li>
-            <li><i class="sw sw-sup"></i><span data-i18n="gov.legend.support">Stödjer utifrån</span></li>
             <li><span class="star">★</span><span data-i18n="gov.legend.pm">Statsministerns parti</span></li>
           </ul>
           <div id="gov-summary"></div>
-          <p class="hint-small" data-i18n="gov.hint">Heldragna linjer binder ihop regeringspartierna (ett träd efter närhet i ℝ⁴). Streckade linjer går från stödpartier utifrån till statsministerns parti. Linjerna visar inte vem som förhandlat med vem.</p>
+          <p class="hint-small" data-i18n="gov.hint">Heldragna linjer binder ihop regeringspartierna (ett träd efter närhet i ℝ⁴). Streckade linjer går från stödpartier utifrån till statsministerns parti. Varje valt land har egna färger, som visas i landets ruta. Linjerna visar inte vem som förhandlat med vem.</p>
         </div>
       </section>
 

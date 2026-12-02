@@ -74,7 +74,7 @@ body {
 .entity-label.you { background: #fff; color: #10142e !important; text-shadow: none; }
 .entity-label.dim { opacity: 0.2; }
 /* ★ marking the prime minister's party (only while "Show governing parties" is on) */
-.entity-label .pm-star { display: none; margin-left: 4px; color: #3ddc97; text-shadow: 0 0 3px #000; }
+.entity-label .pm-star { display: none; margin-left: 4px; color: var(--gov); text-shadow: 0 0 3px #000; }
 .entity-label.is-pm .pm-star { display: inline; }
 
 /* ---- Tooltip ---- */
@@ -385,14 +385,15 @@ input[type="range"]:focus-visible::-moz-range-thumb { outline: 2px solid var(--a
 .gov-check { font-weight: 600; }
 .gov-legend { list-style: none; margin: 10px 0 4px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--ink-dim); }
 .gov-legend li { display: inline-flex; align-items: center; gap: 6px; }
-.gov-legend .sw { display: inline-block; width: 26px; height: 0; border-top: 3px solid #3ddc97; }
-.gov-legend .sw-sup { border-top: 3px dashed #ffb347; }
-.gov-legend .star { color: #3ddc97; font-size: 13px; }
+.gov-legend .star { color: var(--ink); font-size: 13px; }
 #gov-summary .ex-country { margin-top: 8px; }
 .gov-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 6px 0 0; font-size: 13px; }
 .gov-line .lab { color: var(--ink-dim); margin-right: 2px; }
-.gov-line .chip.gov { box-shadow: 0 0 0 2px #3ddc97; }
-.gov-line .chip.sup { box-shadow: 0 0 0 2px #ffb347; }
+/* --gov / --sup are set per country (GOV_COLORS in data.js); solid and dashed swatches match the lines in the 3D view. */
+.gov-line .sw { width: 22px; height: 0; flex: none; border-top: 3px solid var(--gov); }
+.gov-line .sw-sup { border-top: 3px dashed var(--sup); }
+.gov-line .chip.gov { box-shadow: 0 0 0 2px var(--gov); }
+.gov-line .chip.sup { box-shadow: 0 0 0 2px var(--sup); }
 .ex-head .badge {
   margin-left: auto; font-size: 10px; font-weight: 600; padding: 1px 7px; border-radius: 999px;
   background: #5b2a12; border: 1px solid #ff9a5c; color: #ffe3d1;
