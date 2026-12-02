@@ -6,7 +6,7 @@
 // The [x, y, z, w] vectors are rough, illustrative estimates, NOT survey measurements: X and Y loosely follow
 // Chapel Hill Expert Survey dimensions (galtan inverted); Z and W are subjective.
 //
-// `seats` = mandates won in the country's latest national election of the main (lower) chamber, as of Nov 2026,
+// `seats` = mandates won in the country's latest national election of the main (lower) chamber, as of Dec 2026,
 // taken from national election bodies / Wikipedia / news reports. 0 = contested or exists but holds no seats.
 // Parties that won only a handful of seats are not all listed, so listed seats can sum to less than `total`.
 // `approx` ('group' | 'composition' | 'notfinal') marks countries where seat figures are approximate.
@@ -300,16 +300,21 @@ export const COUNTRIES = [
     ['DEM', 'Democrats', '#4cb5d9', [0.40, -0.25, -0.10, -0.10], 6],
     ['SDS', 'Slovenian Democratic Party', '#f2c230', [0.50, -0.65, 0.55, 0.25], 28],
   ]),
-  country('ES', 'Spain', 'eu', { chamber: 'Congress', date: '2023-07', total: 350 }, [
-    ['Podemos', 'Podemos', '#8a63d2', [-0.80, 0.75, 0.50, 0.55], 0], // ran inside Sumar's list
-    ['Bildu', 'EH Bildu', '#a8c840', [-0.70, 0.55, 0.00, 0.35], 6],
-    ['Sumar', 'Sumar', '#e6458f', [-0.65, 0.80, -0.20, 0.25], 31],
-    ['ERC', 'Republican Left of Catalonia', '#f2c230', [-0.45, 0.60, -0.10, 0.20], 7],
-    ['PSOE', 'Spanish Socialist Workers\' Party', '#e8212b', [-0.40, 0.55, -0.40, -0.30], 121],
-    ['PNV', 'Basque Nationalist Party', '#2fa84f', [0.10, 0.05, -0.50, -0.40], 5],
-    ['Junts', 'Together for Catalonia', '#2aa39a', [0.20, 0.30, 0.00, 0.20], 7],
-    ['PP', 'People\'s Party', '#4b8df0', [0.45, -0.35, -0.45, -0.30], 137],
-    ['Vox', 'Vox', '#6ab04c', [0.50, -0.90, 0.75, 0.50], 33],
+  // 29 Nov 2026, provisional. FA includes its Balearic list (Ara Més); the joint UPN-PP list (2 seats) is not on the chart.
+  country('ES', 'Spain', 'eu', { chamber: 'Congress', date: '2026-11', total: 350, approx: 'notfinal' }, [
+    ['Podemos', 'Podemos', '#8a63d2', [-0.80, 0.75, 0.50, 0.55], 0],
+    ['Adelante', 'Adelante Andalucía', '#3fbf8a', [-0.80, 0.65, 0.45, 0.45], 4],
+    ['Bildu', 'EH Bildu', '#a8c840', [-0.70, 0.55, 0.00, 0.35], 7],
+    ['BNG', 'Galician Nationalist Bloc', '#6bb7ec', [-0.65, 0.50, 0.05, 0.30], 3],
+    ['FA', 'Frente Amplio', '#e6458f', [-0.65, 0.80, -0.20, 0.25], 10], // alliance including Sumar, IU, Más Madrid and the Comuns
+    ['Compromís', 'Compromís', '#f29a2e', [-0.55, 0.75, 0.00, 0.20], 3],
+    ['ERC', 'Republican Left of Catalonia', '#f2c230', [-0.45, 0.60, -0.10, 0.20], 11],
+    ['PSOE', 'Spanish Socialist Workers\' Party', '#e8212b', [-0.40, 0.55, -0.40, -0.30], 116],
+    ['PNV', 'Basque Nationalist Party', '#2fa84f', [0.10, 0.05, -0.50, -0.40], 3],
+    ['CC', 'Canarian Coalition', '#e5c100', [0.15, 0.00, -0.45, -0.40], 2],
+    ['Junts', 'Together for Catalonia', '#2aa39a', [0.20, 0.30, 0.00, 0.20], 5],
+    ['PP', 'People\'s Party', '#4b8df0', [0.45, -0.35, -0.45, -0.30], 132],
+    ['Vox', 'Vox', '#6ab04c', [0.50, -0.90, 0.75, 0.50], 52],
   ]),
 
   /* --------------------------------------------------------------- Other */
