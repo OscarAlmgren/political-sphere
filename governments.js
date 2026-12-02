@@ -1,4 +1,4 @@
-// Current governments, gathered in November 2026 from news agencies, Wikipedia and government/parliament sites.
+// Current governments, gathered in November–December 2026 from news agencies, Wikipedia and government/parliament sites.
 //
 // For each country:
 //   parties   abbreviations (as in countries.js) of the parties IN the government. Only parties that are on the chart.
@@ -10,14 +10,14 @@
 //   verified  'YYYY-MM' of the most recent source found for this country (some are older than others)
 //   note      { sv, en } one-line context, only where it matters
 
-export const GOVERNMENTS_GATHERED = '2026-11';
+export const GOVERNMENTS_GATHERED = '2026-12';
 
 export const GOVERNMENTS = {
   SE: {
-    parties: ['M', 'KD', 'L'], pm: 'M', support: ['SD'], status: 'caretaker', verified: '2026-11',
+    parties: ['M', 'C', 'KD', 'L'], pm: 'M', support: [], verified: '2026-12',
     note: {
-      en: 'Caretaker government: after the September 2026 election the Riksdag had not yet approved a new prime minister. SD supports the three Tidö parties under the Tidö agreement.',
-      sv: 'Övergångsregering: efter valet i september 2026 hade riksdagen ännu inte godkänt en ny statsminister. SD stödjer de tre Tidöpartierna enligt Tidöavtalet.',
+      en: 'Minority government of four parties (136 of 349 seats). The Riksdag approved Kristersson on 30 November 2026; the government takes office on 4 December. SD let it through by abstaining and is not counted as a supporter.',
+      sv: 'Minoritetsregering med fyra partier (136 av 349 mandat). Riksdagen godkände Kristersson den 30 november 2026; regeringen tillträder den 4 december. SD släppte fram den genom att lägga ner sina röster och räknas inte som stödparti.',
     },
   },
   NO: {
@@ -100,8 +100,11 @@ export const GOVERNMENTS = {
     note: { en: 'Resni.ca backs the government from outside without cabinet posts. SLS and Fokus also govern but are not on the chart.', sv: 'Resni.ca stödjer regeringen utifrån utan ministerposter. SLS och Fokus ingår också men finns inte på diagrammet.' },
   },
   ES: {
-    parties: ['PSOE', 'Sumar'], pm: 'PSOE', support: ['ERC', 'Bildu', 'PNV'], verified: '2026-09',
-    note: { en: 'PSOE–Sumar coalition, backed in parliament by ERC, EH Bildu and PNV. Junts has distanced itself.', sv: 'PSOE–Sumar-koalition, stödd i parlamentet av ERC, EH Bildu och PNV. Junts har tagit avstånd.' },
+    parties: ['PSOE', 'FA'], pm: 'PSOE', support: [], status: 'caretaker', verified: '2026-12',
+    note: {
+      en: 'Caretaker: the outgoing PSOE–Sumar coalition (Sumar ran as part of Frente Amplio) stays on after the 29 November 2026 election. PP and Vox won a majority but have not formed a government; Congress convenes on 23 December.',
+      sv: 'Övergångsregering: den avgående koalitionen PSOE–Sumar (Sumar gick till val inom Frente Amplio) sitter kvar efter valet den 29 november 2026. PP och Vox fick egen majoritet men har inte bildat regering; kongressen samlas den 23 december.',
+    },
   },
 
   GB: {
