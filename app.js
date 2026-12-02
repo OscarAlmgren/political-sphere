@@ -7,7 +7,8 @@ import { getClosestMatches, wToColor, wToScale, seatScale, euclideanDistance4D, 
 import { GOVERNMENT_BY_CODE } from './governments.js';
 import { getPole, getDataNotes, isCustomAxis, strengthWord, countryLean } from './explain.js';
 import { el, flagImg, fmtSigned, renderPartyTable } from './table.js';
-import { LANGS, t, tr, trAttr, trCountry, getLang, setLang, onLangChange, countryName, electionLabel, monthLabel } from './i18n.js';
+import { LANGS, t, tr, trAttr, trCountry, getLang, setLang, onLangChange, countryName, electionLabel, monthLabel, dayLabel } from './i18n.js';
+import { UPDATES } from './updates.js';
 
 const $ = (id) => document.getElementById(id);
 const stage = $('stage');
@@ -440,6 +441,52 @@ compareHide.addEventListener('change', () => {
 $('compare-close').addEventListener('click', hideCompareToast);
 compareToast.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') hideCompareToast(); });
 $('compare-more').addEventListener('click', (ev) => openDataExplainer(ev.currentTarget));
+
+/* Political Updates log (top left; top of the screen on phones). A native <details>, so it expands and collapses without
+ * script; this fills it and keeps the "new" marker until the newest entry has been seen once. */
+const updatesBox = $('updates');
+const UPDATES_SEEN_KEY = 'political-sphere:updates-seen';
+function renderUpdates() {
+  const lang = getLang();
+  $('updates-count').textContent = String(UPDATES.length);
+  $('updates-list').replaceChildren(...UPDATES.map((u) => {
+    const item = el('article', 'ex-country');
+    const head = el('div', 'ex-head');
+    head.append(flagImg(u.country), el('span', null, countryName(u.country)), el('span', 'up-date', dayLabel(u.date)));
+    const tags = el('div', 'up-tags');
+    tags.append(el('span', 'up-tag', t(`updates.kind.${u.kind}`)), el('span', `up-tag ${u.status}`, t(`updates.status.${u.status}`)));
+    item.append(head, el('h3', null, u.title[lang] ?? u.title.en), tags,
+      ...(u.body[lang] ?? u.body.en).map((line) => el('p', null, line)));
+    if (u.seats) {
+      const seats = el('ul', 'up-seats');
+      seats.append(...u.seats.map(([party, n]) => el('li', null, `${party} ${n}`)));
+      item.appendChild(seats);
+    }
+    const sources = el('p', 'up-sources', `${t('updates.sources')} `);
+    u.sources.forEach((s, i) => {
+      const a = el('a', null, s.label);
+      a.href = s.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      sources.append(i ? ' · ' : '', a);
+    });
+    item.appendChild(sources);
+    return item;
+  }));
+}
+renderUpdates();
+$('updates-new').hidden = storage.get(UPDATES_SEEN_KEY) === UPDATES[0].id;
+updatesBox.addEventListener('toggle', () => {
+  if (!updatesBox.open) return;
+  storage.set(UPDATES_SEEN_KEY, UPDATES[0].id);
+  $('updates-new').hidden = true;
+});
+updatesBox.addEventListener('keydown', (ev) => {
+  if (ev.key !== 'Escape' || !updatesBox.open) return;
+  ev.stopPropagation(); // keep a pinned bubble: Esc only closes the log here
+  updatesBox.open = false;
+  updatesBox.querySelector('summary').focus();
+});
 
 function syncCountryUI() {
   const full = state.slots.every(Boolean);
@@ -1076,6 +1123,7 @@ onLangChange(() => {
   ttKey = '';
   syncCountryUI();
   render();
+  renderUpdates();
   if (state.explain) renderExplainer();
 });
 
