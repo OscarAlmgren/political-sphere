@@ -117,6 +117,13 @@ test('countries: Sweden 2026, S largest with 99 of 349', () => {
   assert(top.abbr === 'S' && top.seats === 99);
 });
 
+test('countries: Spain Nov 2026, PP and Vox hold a majority', () => {
+  const es = COUNTRY_BY_CODE.get('ES');
+  const seats = Object.fromEntries(es.parties.map((p) => [p.abbr, p.seats]));
+  assert(es.election.date === '2026-11' && es.election.approx === 'notfinal');
+  assert(seats.PP === 132 && seats.PSOE === 116 && seats.Vox === 52 && seats.PP + seats.Vox >= 176);
+});
+
 test('seatScale: 15% share = 1x, 0 seats floor, majority ~2x, monotonic', () => {
   assert(near(seatScale(15, 100), 1));
   assert(seatScale(0, 100) === 0.35 && seatScale(null, 100) === 0.35 && seatScale(5, 0) === 0.35);
@@ -243,9 +250,11 @@ test('governments: every country slot has its own government and support colours
   assert(all.every((c) => /^#[0-9a-f]{6}$/.test(c)), 'colours must be #rrggbb');
   assert(new Set(all).size === all.length, 'a colour is used twice');
 });
-test('governments: known cases (Sweden caretaker with SD support, Slovenia with Resni.ca, single-party Malta)', () => {
+test('governments: known cases (Sweden four-party minority, Spain caretaker, Slovenia with Resni.ca, single-party Malta)', () => {
   const se = GOVERNMENT_BY_CODE.get('SE');
-  assert(se.status === 'caretaker' && se.parties.join() === 'M,KD,L' && se.support.join() === 'SD' && se.pm === 'M');
+  assert(se.status === null && se.parties.join() === 'M,C,KD,L' && se.support.length === 0 && se.pm === 'M');
+  const es = GOVERNMENT_BY_CODE.get('ES');
+  assert(es.status === 'caretaker' && es.parties.join() === 'PSOE,FA' && es.support.length === 0 && es.pm === 'PSOE');
   assert(GOVERNMENT_BY_CODE.get('SI').support.join() === 'RES');
   assert(GOVERNMENT_BY_CODE.get('MT').parties.join() === 'PL');
   assert(GOVERNMENT_BY_CODE.get('CY').pm === null);

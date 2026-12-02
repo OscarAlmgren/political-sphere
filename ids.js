@@ -5,7 +5,7 @@
 //         Manifesto Project. Party Facts has no entry for newer parties, lists and coalitions.
 //   null  means "looked for, none exists" (or none that fits the entity as modelled here), never "not checked".
 //
-// Gathered 2026-11 by matching names against Wikidata and the Party Facts core-parties list, then reading every
+// Gathered 2026-11 (Spain's new parties 2026-12) by matching names against Wikidata and the Party Facts core-parties list, then reading every
 // uncertain match by hand. Every chosen QID was checked to be a political party or alliance in the right country.
 // Keys are the party ids from countries.js ('<country>:<abbr>'). Coalitions modelled as one entity (SPOLU, PP-DB, GroenLinks-PvdA, ...)
 // point at the coalition's own item. To correct an entry, link the Wikidata item in the pull request.
@@ -39,7 +39,7 @@ export const COUNTRY_IDS = {
   RO: { wd: 'Q218', iso3: 'ROU', chamber: 'Q320306', election: 'Q104033187' }, // Romania
   SK: { wd: 'Q214', iso3: 'SVK', chamber: 'Q1139204', election: 'Q105043728' }, // Slovakia
   SI: { wd: 'Q215', iso3: 'SVN', chamber: 'Q1568676', election: 'Q112339523' }, // Slovenia
-  ES: { wd: 'Q29', iso3: 'ESP', chamber: 'Q539149', election: 'Q84082018' }, // Spain
+  ES: { wd: 'Q29', iso3: 'ESP', chamber: 'Q539149', election: 'Q120973028' }, // Spain
   GB: { wd: 'Q145', iso3: 'GBR', chamber: 'Q11005', election: 'Q78851988' }, // United Kingdom
   AR: { wd: 'Q414', iso3: 'ARG', chamber: 'Q629133', election: 'Q131007945' }, // Argentina
   JP: { wd: 'Q17', iso3: 'JPN', chamber: 'Q659587', election: 'Q131309666' }, // Japan
@@ -292,7 +292,11 @@ export const PARTY_IDS = {
   // Spain
   'ES:Podemos': { wd: 'Q16059622', pf: 3203 }, // Podemos
   'ES:Bildu': { wd: 'Q1029761', pf: 5668 }, // EH Bildu
-  'ES:Sumar': { wd: 'Q112098527', pf: null }, // Sumar
+  'ES:Adelante': { wd: 'Q107536339', pf: null }, // Adelante Andalucía
+  'ES:BNG': { wd: 'Q885433', pf: 1011 }, // Galician Nationalist Bloc
+  'ES:FA': { wd: 'Q138573554', pf: null }, // Frente Amplio
+  'ES:Compromís': { wd: 'Q927193', pf: 5623 }, // Compromís
+  'ES:CC': { wd: 'Q1104327', pf: 81 }, // Canarian Coalition
   'ES:ERC': { wd: 'Q150068', pf: 848 }, // Republican Left of Catalonia
   'ES:PSOE': { wd: 'Q138198', pf: 1338 }, // Spanish Socialist Workers' Party
   'ES:PNV': { wd: 'Q43093', pf: 1637 }, // Basque Nationalist Party
